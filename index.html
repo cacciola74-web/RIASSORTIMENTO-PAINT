@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Riviera Basic - Catalogo Ordini</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         @media print {
@@ -115,6 +116,8 @@
             </div>
             <div class="mt-6 flex flex-wrap gap-3 justify-end pt-4 border-t no-print">
                 <button onclick="resetOrder()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs px-4 py-3 rounded-lg transition mr-auto"><i class="fa-solid fa-rotate-left mr-1"></i> Svuota Ordine</button>
+                <button onclick="sendOrderWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-6 py-3 rounded-lg shadow-md transition flex items-center"><i class="fa-brands fa-whatsapp mr-2"></i> Invia PDF su WhatsApp</button>
+                <button onclick="sendOrderEmail()" class="bg-slate-700 hover:bg-slate-800 text-white font-bold text-sm px-6 py-3 rounded-lg shadow-md transition flex items-center"><i class="fa-solid fa-envelope mr-2"></i> Invia PDF via Email</button>
                 <button onclick="exportAndSharePDF()" class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm px-6 py-3 rounded-lg shadow-md transition flex items-center"><i class="fa-solid fa-file-pdf mr-2"></i> Stampa / Scarica ed Invia PDF</button>
             </div>
         </section>
@@ -427,6 +430,60 @@
         function scrollToCart() { document.getElementById('cartSection').scrollIntoView({ behavior: 'smooth' }); }
         function resetOrder() { if (confirm("Sei sicuro di voler azzerare il carrello dell'ordine?")) { items = []; renderTable(); } }
 
+
+        function buildOrderText() {
+            const client = document.getElementById('clientName').value || '-';
+            const city = document.getElementById('clientCity').value || '-';
+            const vat = document.getElementById('clientVat').value || '-';
+            let totalQty = 0, grandTotal = 0;
+            const lines = items.map(item => {
+                const discount = item.discountPercent || 0;
+                const eff = discount > 0 ? item.price * (1 - discount / 100) : item.price;
+                const tot = eff * item.qty;
+                totalQty += item.qty; grandTotal += tot;
+                return `- ${item.code} ${item.article} | ${item.color} | Pz ${item.qty} | € ${eff.toFixed(2).replace('.', ',')} cad.${discount > 0 ? ' (sconto ' + discount + '%)' : ''} | Tot. € ${tot.toFixed(2).replace('.', ',')}`;
+            });
+            return `ORDINE RIVIERA BASIC - Riassortimento\nRappresentante: Cacciola Daniele\n\nCliente: ${client}\nCittà: ${city}\nCod. Univoco/P.IVA: ${vat}\n\nArticoli:\n${lines.join('\n')}\n\nTotale Pezzi: ${totalQty}\nTotale Netto: € ${grandTotal.toFixed(2).replace('.', ',')}`;
+        }
+        async function makeOrderPDF() {
+            document.getElementById('pdfClientName').innerText = document.getElementById('clientName').value || '-';
+            document.getElementById('pdfClientCity').innerText = document.getElementById('clientCity').value || '-';
+            document.getElementById('pdfClientVat').innerText = document.getElementById('clientVat').value || '-';
+            // Render a fixed-width A4 copy, so the table is not cut off on phones.
+            const source = document.getElementById('pdfContent');
+            const clone = source.cloneNode(true);
+            clone.querySelectorAll('.no-print').forEach(e => e.remove());
+            clone.querySelectorAll('.overflow-x-auto').forEach(e => { e.style.overflow = 'visible'; });
+            const wrapper = document.createElement('div');
+            wrapper.style.cssText = 'position:fixed;left:-10000px;top:0;width:760px;background:#ffffff;padding:24px;box-sizing:border-box;';
+            clone.style.width = '712px';
+            wrapper.appendChild(clone);
+            document.body.appendChild(wrapper);
+            try {
+                const opt = { margin: 10, filename: 'Ordine_Riviera_Basic.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, windowWidth: 900, useCORS: true }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } };
+                return await html2pdf().set(opt).from(clone).outputPdf('blob');
+            } finally {
+                wrapper.remove();
+            }
+        }
+        async function shareOrderPDF(channel) {
+            if (!items.length) { alert("Aggiungi almeno un articolo prima di inviare l'ordine."); return; }
+            try {
+                const blob = await makeOrderPDF();
+                const file = new File([blob], 'Ordine_Riviera_Basic.pdf', { type: 'application/pdf' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({ files: [file], title: 'Ordine Riviera Basic', text: buildOrderText() });
+                    return;
+                }
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob); a.download = 'Ordine_Riviera_Basic.pdf'; a.click();
+                alert('PDF scaricato. Ora si apre ' + (channel === 'whatsapp' ? 'WhatsApp' : "l'email") + ': allega il PDF appena scaricato e premi Invia.');
+                if (channel === 'whatsapp') { const waUrl = 'https://wa.me/393392822146?text=' + encodeURIComponent(buildOrderText()); const opened = window.open(waUrl, '_blank'); if (!opened) window.location.href = waUrl; }
+                else window.location.href = 'mailto:cacciola74@gmail.com?subject=' + encodeURIComponent('Ordine Riviera Basic') + '&body=' + encodeURIComponent(buildOrderText());
+            } catch (e) { if (e && e.name !== 'AbortError') alert('Non sono riuscito a generare il PDF. Usa il pulsante Stampa / Scarica PDF.'); }
+        }
+        function sendOrderWhatsApp() { shareOrderPDF('whatsapp'); }
+        function sendOrderEmail() { shareOrderPDF('email'); }
         async function exportAndSharePDF() {
             if (!items.length) { alert("Aggiungi almeno un articolo prima di stampare o generare il PDF."); return; }
             document.getElementById('pdfClientName').innerText = document.getElementById('clientName').value || '-';
