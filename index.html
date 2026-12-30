@@ -8,135 +8,53 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         @media print {
-            header, 
-            .no-print, 
-            button, 
-            select, 
-            input, 
-            #lineFiltersContainer, 
-            #productGrid, 
-            .line-btn,
-            #searchInput { 
-                display: none !important; 
-            }
-            
-            html, body { 
-                background: #ffffff !important; 
-                color: #000000 !important;
-                padding: 0 !important; 
-                margin: 0 !important;
-                overflow: visible !important;
-                height: auto !important;
-            }
-
-            main {
-                max-width: 100% !important;
-                margin: 0 !important;
-                padding: 0 !important;
-            }
-
-            #cartSection {
-                box-shadow: none !important;
-                border: none !important;
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-
-            #pdfContent { 
-                display: block !important;
-                visibility: visible !important;
-                position: relative !important;
-                width: 100% !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                border: none !important;
-                box-shadow: none !important;
-                background: #ffffff !important;
-            }
-
-            #pdfContent table {
-                width: 100% !important;
-                border-collapse: collapse !important;
-                background: #ffffff !important;
-            }
-
-            #pdfContent th, #pdfContent td {
-                border-bottom: 1px solid #000000 !important;
-                padding: 6px 4px !important;
-                color: #000000 !important;
-                font-size: 11px !important;
-            }
-
-            #pdfContent tr {
-                page-break-inside: avoid !important;
-            }
+            header, .no-print, button, select, input, #lineFiltersContainer, #productGrid, .line-btn, #searchInput { display: none !important; }
+            html, body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; margin: 0 !important; overflow: visible !important; height: auto !important; }
+            main { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+            #cartSection { box-shadow: none !important; border: none !important; padding: 0 !important; margin: 0 !important; }
+            #pdfContent { display: block !important; visibility: visible !important; position: relative !important; width: 100% !important; margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; background: #ffffff !important; }
+            #pdfContent table { width: 100% !important; border-collapse: collapse !important; background: #ffffff !important; }
+            #pdfContent th, #pdfContent td { border-bottom: 1px solid #000000 !important; padding: 6px 4px !important; color: #000000 !important; font-size: 11px !important; }
+            #pdfContent tr { page-break-inside: avoid !important; }
         }
     </style>
 </head>
 <body class="bg-slate-100 min-h-screen text-slate-800 font-sans pb-16">
 
-    <!-- Header / Navbar Stile Amazon -->
     <header class="bg-slate-900 text-white shadow-md sticky top-0 z-40 no-print">
         <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
             <div class="flex items-center space-x-3">
-                <div class="bg-indigo-600 p-2 rounded-lg text-white font-bold text-lg">
-                    <i class="fa-solid fa-store"></i>
-                </div>
+                <div class="bg-indigo-600 p-2 rounded-lg text-white font-bold text-lg"><i class="fa-solid fa-store"></i></div>
                 <div>
                     <h1 class="text-lg font-bold tracking-tight">RIVIERA BASIC</h1>
                     <p class="text-xs text-slate-400">Rappresentante: <strong>Cacciola Daniele</strong> | <span id="headerDateTime">Caricamento...</span></p>
                 </div>
             </div>
-
-            <!-- Barra di Ricerca Immediata -->
             <div class="flex-1 max-w-lg min-w-[260px]">
                 <div class="relative">
-                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                    </span>
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400"><i class="fa-solid fa-magnifying-glass"></i></span>
                     <input type="text" id="searchInput" oninput="filterProducts()" placeholder="Cerca per articolo, descrizione o codice (es. LN0506, Parure...)" class="w-full text-sm text-slate-900 bg-white rounded-lg pl-10 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-inner">
                 </div>
             </div>
-
             <div class="flex items-center space-x-2">
-                <a href="https://drive.google.com/file/d/1kXXvTK8EOgx14xJqBNuBR1bvXYwsFRuG/view?usp=sharing" target="_blank" class="text-xs bg-red-600 hover:bg-red-700 text-white font-medium px-3 py-2 rounded-lg transition flex items-center shadow-sm">
-                    <i class="fa-solid fa-file-pdf mr-1.5"></i> Catalogo PDF
-                </a>
-                <button onclick="scrollToCart()" class="text-xs bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-2 rounded-lg transition flex items-center shadow-sm">
-                    <i class="fa-solid fa-cart-shopping mr-1.5"></i> Ordine (<span id="cartCountBadge">0</span>)
-                </button>
+                <a href="https://drive.google.com/file/d/1kXXvTK8EOgx14xJqBNuBR1bvXYwsFRuG/view?usp=sharing" target="_blank" class="text-xs bg-red-600 hover:bg-red-700 text-white font-medium px-3 py-2 rounded-lg transition flex items-center shadow-sm"><i class="fa-solid fa-file-pdf mr-1.5"></i> Catalogo PDF</a>
+                <button onclick="scrollToCart()" class="text-xs bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3 py-2 rounded-lg transition flex items-center shadow-sm"><i class="fa-solid fa-cart-shopping mr-1.5"></i> Ordine (<span id="cartCountBadge">0</span>)</button>
             </div>
         </div>
     </header>
 
     <main class="max-w-7xl mx-auto px-4 mt-6 space-y-6">
-
-        <!-- Sezione Dati Cliente -->
         <section class="bg-white p-5 rounded-xl shadow-sm no-print border border-slate-200">
-            <h2 class="text-sm font-bold text-slate-700 mb-3 border-b pb-2 flex items-center">
-                <i class="fa-solid fa-user-tag text-indigo-600 mr-2"></i> 1. Informazioni Anagrafiche Cliente
-            </h2>
+            <h2 class="text-sm font-bold text-slate-700 mb-3 border-b pb-2 flex items-center"><i class="fa-solid fa-user-tag text-indigo-600 mr-2"></i> 1. Informazioni Anagrafiche Cliente</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div>
-                    <label class="block text-xs font-medium text-slate-600 mb-1">Ragione Sociale / Cliente *</label>
-                    <input type="text" id="clientName" placeholder="Es. Rossi Home" class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-600 mb-1">Città / Località</label>
-                    <input type="text" id="clientCity" placeholder="Es. Catania" class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-600 mb-1">Codice Univoco / P.IVA</label>
-                    <input type="text" id="clientVat" placeholder="Es. BA6ET11" class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
-                </div>
+                <div><label class="block text-xs font-medium text-slate-600 mb-1">Ragione Sociale / Cliente *</label><input type="text" id="clientName" placeholder="Es. Rossi Home" class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none"></div>
+                <div><label class="block text-xs font-medium text-slate-600 mb-1">Città / Località</label><input type="text" id="clientCity" placeholder="Es. Catania" class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none"></div>
+                <div><label class="block text-xs font-medium text-slate-600 mb-1">Codice Univoco / P.IVA</label><input type="text" id="clientVat" placeholder="Es. BA6ET11" class="w-full text-sm border border-slate-300 rounded-lg p-2.5 focus:ring-2 focus:ring-indigo-500 focus:outline-none"></div>
             </div>
         </section>
 
-        <!-- Filtri Rapidi per Linea -->
         <section class="no-print space-y-2">
-            <h2 class="text-sm font-bold text-slate-700 flex items-center">
-                <i class="fa-solid fa-filter text-indigo-600 mr-2"></i> 2. Scegli Linea o Categoria Prodotto
-            </h2>
+            <h2 class="text-sm font-bold text-slate-700 flex items-center"><i class="fa-solid fa-filter text-indigo-600 mr-2"></i> 2. Scegli Linea o Categoria Prodotto</h2>
             <div class="flex flex-wrap gap-2" id="lineFiltersContainer">
                 <button onclick="setLineFilter('ALL', this)" class="line-btn text-xs font-bold px-3.5 py-2 rounded-lg bg-emerald-600 text-white shadow-sm transition">Tutte le Linee</button>
                 <button onclick="setLineFilter('PAINT', this)" class="line-btn text-xs font-medium px-3.5 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">Paint</button>
@@ -149,42 +67,28 @@
             </div>
         </section>
 
-        <!-- GRIGLIA PRODOTTI STILE E-COMMERCE -->
         <section class="no-print">
             <div class="flex justify-between items-center mb-3">
-                <h2 class="text-sm font-bold text-slate-700 flex items-center">
-                    <i class="fa-solid fa-boxes-stacked text-indigo-600 mr-2"></i> Catalogo Articoli Disponibili
-                </h2>
+                <h2 class="text-sm font-bold text-slate-700 flex items-center"><i class="fa-solid fa-boxes-stacked text-indigo-600 mr-2"></i> Catalogo Articoli Disponibili</h2>
                 <span id="productCountLabel" class="text-xs text-slate-500 font-medium">Mostro tutti i prodotti</span>
             </div>
-            
-            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                <!-- Generato via JavaScript -->
-            </div>
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
         </section>
 
-        <!-- TABELLA RIEPILOGO ORDINE / PDF -->
         <section id="cartSection" class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
             <div id="pdfContent">
-                <!-- Testata PDF -->
                 <div class="flex justify-between items-start border-b pb-4 mb-4">
                     <div>
                         <h2 class="text-2xl font-bold text-indigo-900">RIVIERA BASIC</h2>
                         <p class="text-sm font-semibold text-slate-600">Rappresentante Cacciola Daniele - Copia Commissione / Riassortimento</p>
                     </div>
-                    <div class="text-right text-xs text-slate-500">
-                        <p id="docDate"></p>
-                    </div>
+                    <div class="text-right text-xs text-slate-500"><p id="docDate"></p></div>
                 </div>
-
-                <!-- Dati Cliente per PDF -->
                 <div class="mb-6 bg-slate-50 p-3 rounded border border-slate-200 text-xs grid grid-cols-3 gap-2">
                     <div><strong>Cliente:</strong> <span id="pdfClientName">-</span></div>
                     <div><strong>Città:</strong> <span id="pdfClientCity">-</span></div>
                     <div><strong>Cod. Univoco/P.IVA:</strong> <span id="pdfClientVat">-</span></div>
                 </div>
-
-                <!-- Tabella Articoli -->
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs text-slate-700 border-collapse">
                         <thead>
@@ -200,105 +104,65 @@
                             </tr>
                         </thead>
                         <tbody id="orderTableBody">
-                            <tr>
-                                <td colspan="8" class="py-8 text-center text-slate-400">Nessun articolo aggiunto all'ordine. Seleziona un prodotto dalla vetrina sopra.</td>
-                            </tr>
+                            <tr><td colspan="8" class="py-8 text-center text-slate-400">Nessun articolo aggiunto all'ordine. Seleziona un prodotto dalla vetrina sopra.</td></tr>
                         </tbody>
                     </table>
                 </div>
-
-                <!-- Totali -->
                 <div class="mt-6 border-t pt-4 flex flex-col items-end text-xs space-y-1">
-                    <div class="flex justify-between w-52">
-                        <span class="text-slate-600">Totale Pezzi:</span>
-                        <span id="totalPieces" class="font-bold text-slate-800">0</span>
-                    </div>
-                    <div class="flex justify-between w-52 text-sm pt-2 border-t">
-                        <span class="font-bold text-slate-800">Totale Netto:</span>
-                        <span id="grandTotal" class="font-bold text-indigo-700">€ 0,00</span>
-                    </div>
+                    <div class="flex justify-between w-52"><span class="text-slate-600">Totale Pezzi:</span><span id="totalPieces" class="font-bold text-slate-800">0</span></div>
+                    <div class="flex justify-between w-52 text-sm pt-2 border-t"><span class="font-bold text-slate-800">Totale Netto:</span><span id="grandTotal" class="font-bold text-indigo-700">€ 0,00</span></div>
                 </div>
             </div>
-
-            <!-- Pulsanti di Azione Ordine -->
             <div class="mt-6 flex flex-wrap gap-3 justify-end pt-4 border-t no-print">
-                <button onclick="resetOrder()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs px-4 py-3 rounded-lg transition mr-auto">
-                    <i class="fa-solid fa-rotate-left mr-1"></i> Svuota Ordine
-                </button>
-                <button onclick="exportAndSharePDF()" class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm px-6 py-3 rounded-lg shadow-md transition flex items-center">
-                    <i class="fa-solid fa-file-pdf mr-2"></i> Stampa / Scarica ed Invia PDF
-                </button>
+                <button onclick="resetOrder()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs px-4 py-3 rounded-lg transition mr-auto"><i class="fa-solid fa-rotate-left mr-1"></i> Svuota Ordine</button>
+                <button onclick="exportAndSharePDF()" class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm px-6 py-3 rounded-lg shadow-md transition flex items-center"><i class="fa-solid fa-file-pdf mr-2"></i> Stampa / Scarica ed Invia PDF</button>
             </div>
         </section>
-
     </main>
 
-    <!-- MODALE SELEZIONE VARIANTI & QUANTITÀ -->
     <div id="productModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 no-print">
         <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden flex flex-col max-h-[90vh]">
-            <!-- Modal Header -->
             <div class="p-4 bg-slate-900 text-white flex justify-between items-center">
                 <div>
                     <span id="modalLineBadge" class="text-[10px] bg-emerald-600 text-white font-bold px-2 py-0.5 rounded uppercase"></span>
                     <h3 id="modalProductName" class="text-sm font-bold mt-1">Nome Prodotto</h3>
                     <p id="modalProductCode" class="text-xs text-slate-300">Codice</p>
                 </div>
-                <button onclick="closeModal()" class="text-slate-400 hover:text-white text-lg font-bold p-1">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-white text-lg font-bold p-1"><i class="fa-solid fa-xmark"></i></button>
             </div>
-
-            <!-- Modal Content -->
             <div class="p-5 overflow-y-auto space-y-4 flex-1">
                 <div class="flex items-center space-x-4 border-b pb-4">
                     <img id="modalProductImage" src="" alt="Prodotto" class="w-20 h-20 object-cover rounded-lg border bg-slate-100" onerror="this.onerror=null;this.src='https://via.placeholder.com/150?text=Riviera';">
                     <div class="flex-1 space-y-2">
-                        <div>
-                            <span class="text-xs text-slate-500">Prezzo Listino:</span>
-                            <div id="modalProductPrice" class="text-base font-extrabold text-slate-900">€ 0,00</div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-900 mb-1"><i class="fa-solid fa-percent text-emerald-600 mr-1"></i> Sconto % Articolo</label>
-                            <input type="number" id="modalDiscountInput" min="0" max="100" step="0.5" placeholder="Es. 10" class="w-full text-sm font-bold border border-slate-300 bg-slate-50 rounded-lg p-2 text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
-                        </div>
+                        <div><span class="text-xs text-slate-500">Prezzo Listino:</span><div id="modalProductPrice" class="text-base font-extrabold text-slate-900">€ 0,00</div></div>
+                        <div><label class="block text-xs font-bold text-slate-900 mb-1"><i class="fa-solid fa-percent text-emerald-600 mr-1"></i> Sconto % Articolo</label><input type="number" id="modalDiscountInput" min="0" max="100" step="0.5" placeholder="Es. 10" class="w-full text-sm font-bold border border-slate-300 bg-slate-50 rounded-lg p-2 text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:outline-none"></div>
                     </div>
                 </div>
-
                 <div>
                     <div class="flex justify-between items-center mb-2">
                         <span class="text-xs font-bold text-slate-700 uppercase">Seleziona Quantità per Colore:</span>
                         <span id="modalPackRule" class="text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-bold"></span>
                     </div>
-
                     <div class="border rounded-lg overflow-hidden max-h-56 overflow-y-auto">
                         <table class="w-full text-xs text-left">
                             <thead class="bg-slate-100 text-slate-700 uppercase sticky top-0">
-                                <tr>
-                                    <th class="py-2 px-3">Variante Colore</th>
-                                    <th class="py-2 px-3 text-center w-28">PZ</th>
-                                </tr>
+                                <tr><th class="py-2 px-3">Variante Colore</th><th class="py-2 px-3 text-center w-28">PZ</th></tr>
                             </thead>
-                            <tbody id="modalVariantsTableBody">
-                                <!-- Generato via JS -->
-                            </tbody>
+                            <tbody id="modalVariantsTableBody"></tbody>
                         </table>
                     </div>
                 </div>
             </div>
-
-            <!-- Modal Footer -->
             <div class="p-4 bg-slate-50 border-t flex justify-end space-x-2">
                 <button onclick="closeModal()" class="px-4 py-2 bg-slate-200 text-slate-700 rounded-lg text-xs font-bold hover:bg-slate-300 transition">Annulla</button>
-                <button onclick="addModalItemsToOrder()" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold transition flex items-center shadow-sm">
-                    <i class="fa-solid fa-cart-plus mr-1.5"></i> Aggiungi all'Ordine
-                </button>
+                <button onclick="addModalItemsToOrder()" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold transition flex items-center shadow-sm"><i class="fa-solid fa-cart-plus mr-1.5"></i> Aggiungi all'Ordine</button>
             </div>
         </div>
     </div>
 
     <script>
         const productsData = [
-            // --- LINEA INCANTO ---
+            // INCANTO
             { line: 'INCANTO', group: 'INCANTO: PARURE COPRIPIUMINO', name: 'INCANTO - Parure Copripiumino 2P', code: 'LF0725', price: 39.90, pack: 2, category: 'incanto_copripiumino', image: 'img/LF0725.jpg' },
             { line: 'INCANTO', group: 'INCANTO: PARURE COPRIPIUMINO', name: 'INCANTO - Parure Copripiumino 1+1/2P', code: 'LF0726', price: 34.90, pack: 1, category: 'incanto_copripiumino', image: 'img/LF0726.jpg' },
             { line: 'INCANTO', group: 'INCANTO: PARURE COPRIPIUMINO', name: 'INCANTO - Parure Copripiumino 1P', code: 'LF0727', price: 26.90, pack: 2, category: 'incanto_copripiumino', image: 'img/LF0727.jpg' },
@@ -306,8 +170,7 @@
             { line: 'INCANTO', group: 'INCANTO: COMPLETO LETTO', name: 'INCANTO - Completo Letto 1+1/2P', code: 'LN1545', price: 34.90, pack: 1, category: 'incanto_letto', image: 'img/LN1545.jpg' },
             { line: 'INCANTO', group: 'INCANTO: COMPLETO LETTO', name: 'INCANTO - Completo Letto 1P', code: 'LN1546', price: 26.90, pack: 2, category: 'incanto_letto', image: 'img/LN1546.jpg' },
             { line: 'INCANTO', group: 'INCANTO: COPPIA FEDERE', name: 'INCANTO - Coppia Federe 50x80', code: 'LM0140', price: 9.90, pack: 2, category: 'incanto_letto', image: 'img/LM0140.jpg' },
-
-            // --- LINEA BECOOL ---
+            // BECOOL
             { line: 'BECOOL', group: 'BECOOL: LENZUOLO SOPRA', name: 'BeCool - Lenzuolo Sopra Rinfrescante 2P', code: 'LP0028', price: 24.70, pack: 2, category: 'becool', image: 'img/LP0028.jpg' },
             { line: 'BECOOL', group: 'BECOOL: LENZUOLO SOPRA', name: 'BeCool - Lenzuolo Sopra Rinfrescante 1+1/2P', code: 'LP0029', price: 18.90, pack: 2, category: 'becool', image: 'img/LP0029.jpg' },
             { line: 'BECOOL', group: 'BECOOL: LENZUOLO SOPRA', name: 'BeCool - Lenzuolo Sopra Rinfrescante 1P', code: 'LP0030', price: 17.40, pack: 2, category: 'becool', image: 'img/LP0030.jpg' },
@@ -315,16 +178,14 @@
             { line: 'BECOOL', group: 'BECOOL: SOTTO ANGOLI', name: 'BeCool - Sotto con Angoli Rinfrescante 1+1/2P', code: 'LQ0049', price: 15.60, pack: 2, category: 'becool', image: 'img/LQ0049.jpg' },
             { line: 'BECOOL', group: 'BECOOL: SOTTO ANGOLI', name: 'BeCool - Sotto con Angoli Rinfrescante 1P', code: 'LQ0050', price: 14.40, pack: 2, category: 'becool', image: 'img/LQ0050.jpg' },
             { line: 'BECOOL', group: 'BECOOL: FEDERE', name: 'BeCool - Coppia Federe Rinfrescante 50X80+3', code: 'LM0144', price: 13.20, pack: 2, category: 'becool', image: 'img/LM0144.jpg' },
-
-            // --- LINEA BABY ANIMALS ---
+            // BABY ANIMALS
             { line: 'BABY_ANIMALS', group: 'BABY ANIMALS: ACCAPPATOIO', name: 'BABY ANIMALS - Accappatoio Junior 0-2 Anni', code: 'CM5654-0/2', price: 8.90, pack: 1, category: 'baby_animals', image: 'img/CM5654.jpg' },
             { line: 'BABY_ANIMALS', group: 'BABY ANIMALS: ACCAPPATOIO', name: 'BABY ANIMALS - Accappatoio Junior 2-4 Anni', code: 'CM5654-2/4', price: 8.90, pack: 1, category: 'baby_animals', image: 'img/CM5654.jpg' },
             { line: 'BABY_ANIMALS', group: 'BABY ANIMALS: ACCAPPATOIO', name: 'BABY ANIMALS - Accappatoio Junior 4-6 Anni', code: 'CM5654-4/6', price: 8.90, pack: 1, category: 'baby_animals', image: 'img/CM5654.jpg' },
             { line: 'BABY_ANIMALS', group: 'BABY ANIMALS: ACCAPPATOIO', name: 'BABY ANIMALS - Accappatoio Junior 6-8 Anni', code: 'CM5654-6/8', price: 8.90, pack: 1, category: 'baby_animals', image: 'img/CM5654.jpg' },
             { line: 'BABY_ANIMALS', group: 'BABY ANIMALS: SET & TELO', name: 'BABY ANIMALS - Set 1+1 Junior 30x50+50x90', code: 'BB0361', price: 3.80, pack: 1, category: 'baby_animals', image: 'img/BB0361.jpg' },
             { line: 'BABY_ANIMALS', group: 'BABY ANIMALS: SET & TELO', name: 'BABY ANIMALS - Telo Bagno 70x140 CM', code: 'BE0093', price: 5.40, pack: 1, category: 'baby_animals', image: 'img/BE0093.jpg' },
-
-            // --- LINEA WIMBLEDON ---
+            // WIMBLEDON
             { line: 'WIMBLEDON', group: 'WIMBLEDON: ACCAPPATOIO', name: 'WIMBLEDON - Accappatoio Adulto S', code: 'BA0010-S', price: 18.50, pack: 1, category: 'wimbledon_adulto', image: 'img/BA0010.jpg' },
             { line: 'WIMBLEDON', group: 'WIMBLEDON: ACCAPPATOIO', name: 'WIMBLEDON - Accappatoio Adulto M', code: 'BA0010-M', price: 18.50, pack: 1, category: 'wimbledon_adulto', image: 'img/BA0010.jpg' },
             { line: 'WIMBLEDON', group: 'WIMBLEDON: ACCAPPATOIO', name: 'WIMBLEDON - Accappatoio Adulto L', code: 'BA0010-L', price: 18.50, pack: 1, category: 'wimbledon_adulto', image: 'img/BA0010.jpg' },
@@ -335,8 +196,7 @@
             { line: 'WIMBLEDON', group: 'WIMBLEDON: ACCAPPATOIO JUNIOR', name: 'WIMBLEDON - Accappatoio Junior 10-12 Anni', code: 'BA0021-10/12', price: 14.90, pack: 1, category: 'wimbledon_junior', image: 'img/BA0021.jpg' },
             { line: 'WIMBLEDON', group: 'WIMBLEDON: ACCAPPATOIO JUNIOR', name: 'WIMBLEDON - Accappatoio Junior 12-14 Anni', code: 'BA0021-12/14', price: 14.90, pack: 1, category: 'wimbledon_junior', image: 'img/BA0021.jpg' },
             { line: 'WIMBLEDON', group: 'WIMBLEDON: TELO', name: 'WIMBLEDON - Telo Bagno 100x180 CM', code: 'BE0049', price: 10.90, pack: 1, category: 'wimbledon_telo', image: 'img/BE0049.jpg' },
-
-            // --- LINEA GLAMOUR ---
+            // GLAMOUR
             { line: 'GLAMOUR', group: 'GLAMOUR: ACCAPPATOI', name: 'GLAMOUR - Accappatoio Adulto S', code: 'BA0041-S', price: 15.55, pack: 1, category: 'glamour_accappatoio', image: 'img/BA0041.jpg' },
             { line: 'GLAMOUR', group: 'GLAMOUR: ACCAPPATOI', name: 'GLAMOUR - Accappatoio Adulto M', code: 'BA0041-M', price: 15.55, pack: 1, category: 'glamour_accappatoio', image: 'img/BA0041.jpg' },
             { line: 'GLAMOUR', group: 'GLAMOUR: ACCAPPATOI', name: 'GLAMOUR - Accappatoio Adulto L', code: 'BA0041-L', price: 15.55, pack: 1, category: 'glamour_accappatoio', image: 'img/BA0041.jpg' },
@@ -346,8 +206,7 @@
             { line: 'GLAMOUR', group: 'GLAMOUR: SPUGNA', name: 'GLAMOUR - Set 1+1 40x60/60x110', code: 'BB0189', price: 4.90, pack: 1, category: 'glamour_set', image: 'img/BB0189.jpg' },
             { line: 'GLAMOUR', group: 'GLAMOUR: SPUGNA', name: 'GLAMOUR - Telo Bagno 100x150', code: 'BE0044', price: 8.51, pack: 1, category: 'glamour_set', image: 'img/BE0044.jpg' },
             { line: 'GLAMOUR', group: 'GLAMOUR: TAPPETO', name: 'GLAMOUR - Tappeto Bagno 50x80', code: 'AX0250', price: 4.20, pack: 1, category: 'glamour_tappeto', image: 'img/AX0250.jpg' },
-
-            // --- LINEA PAINT ---
+            // PAINT
             { line: 'PAINT', group: 'PAINT: COMPLETO LETTO', name: 'Completo Letto 2P', code: 'LN0506', price: 29.90, pack: 1, category: 'standard', image: 'img/IMG_0998.jpeg' },
             { line: 'PAINT', group: 'PAINT: COMPLETO LETTO', name: 'Completo Letto KING SIZE', code: 'LN1862', price: 33.50, pack: 1, category: 'king', image: 'img/IMG_0998.jpeg' },
             { line: 'PAINT', group: 'PAINT: COMPLETO LETTO', name: 'Completo Letto 1+1/2P FRANCESE', code: 'LN0508', price: 28.50, pack: 1, category: 'francese', image: 'img/IMG_0998.jpeg' },
@@ -370,8 +229,7 @@
             { line: 'PAINT', group: 'PAINT: LENZUOLO SOTTO', name: 'Lenzuolo Sotto c/Angoli 1+1/2P', code: 'LQ0003', price: 9.90, pack: 1, category: 'standard', image: 'img/LQ0003.jpg' },
             { line: 'PAINT', group: 'PAINT: LENZUOLO SOTTO', name: 'Lenzuolo Sotto c/Angoli 1P', code: 'LQ0005', price: 7.90, pack: 2, category: 'standard', image: 'img/LQ0005.jpg' },
             { line: 'PAINT', group: 'PAINT: COPPIA FEDERE', name: 'Coppia Federe 50X80', code: 'LM0068', price: 7.50, pack: 2, category: 'standard', image: 'img/LM0068.jpg' },
-
-            // --- LINEA ACCESSORI LETTO ---
+            // ACCESSORI LETTO
             { line: 'ACCESSORI_LETTO', group: 'COPRIMATERASSO SANITARIO', name: 'Coprimaterasso Sanitario 175x200', code: 'LH0005', price: 19.90, pack: 4, category: 'bianco_only', image: 'img/LH0005.jpg' },
             { line: 'ACCESSORI_LETTO', group: 'COPRIMATERASSO SANITARIO', name: 'Coprimaterasso Sanitario 125x200', code: 'LH0006', price: 16.90, pack: 4, category: 'bianco_only', image: 'img/LH0006.jpg' },
             { line: 'ACCESSORI_LETTO', group: 'COPRIMATERASSO SANITARIO', name: 'Coprimaterasso Sanitario 90x200', code: 'LH0007', price: 12.90, pack: 6, category: 'bianco_only', image: 'img/LH0007.jpg' },
@@ -405,7 +263,21 @@
             { line: 'ACCESSORI_LETTO', group: 'GUANCIALI', name: 'Guanciale Nuvola Poliestere 50x80 H17', code: 'LJ0004', price: 6.10, pack: 8, category: 'bianco_only', image: 'img/LJ0004.jpg' },
             { line: 'ACCESSORI_LETTO', group: 'COPRIGUANCIALI', name: 'Coppia Copriguanciale Cotone Jacquard Rigato 50x80', code: 'LM0073', price: 7.90, pack: 12, category: 'bianco_only', image: 'img/LM0073.jpg' },
             { line: 'ACCESSORI_LETTO', group: 'COPRIGUANCIALI', name: 'Coppia Copriguanciale Spugna Jersey 50x80', code: 'LM0072', price: 6.50, pack: 12, category: 'bianco_only', image: 'img/LM0072.jpg' },
-            { line: 'ACCESSORI_LETTO', group: 'COPRIGUANCIALI', name: 'Copriguanciale 3D 50x80', code: 'LM0074', price: 5.40, pack: 12, category: 'bianco_only', image: 'img/LM0074.jpg' }
+            { line: 'ACCESSORI_LETTO', group: 'COPRIGUANCIALI', name: 'Copriguanciale 3D 50x80', code: 'LM0074', price: 5.40, pack: 12, category: 'bianco_only', image: 'img/LM0074.jpg' },
+            // INTERNI PIUMINO
+            { line: 'ACCESSORI_LETTO', group: 'INTERNO PIUMINO', name: 'Switch&Dream Interno Piumino 4 Stagioni Percalle (4 PZ 125x200: 2/220g + 2/100g)', code: 'LK0044', price: 79.90, pack: 2, category: 'bianco_only', image: 'img/LK0044.jpg' },
+            { line: 'ACCESSORI_LETTO', group: 'INTERNO PIUMINO 100 GSM', name: 'Interno Piumino 100 GSM Percalle 250x200', code: 'LK0032', price: 33.90, pack: 2, category: 'bianco_only', image: 'img/LK0032.jpg' },
+            { line: 'ACCESSORI_LETTO', group: 'INTERNO PIUMINO 100 GSM', name: 'Interno Piumino 100 GSM Percalle 200x200', code: 'LK0033', price: 28.90, pack: 2, category: 'bianco_only', image: 'img/LK0033.jpg' },
+            { line: 'ACCESSORI_LETTO', group: 'INTERNO PIUMINO 100 GSM', name: 'Interno Piumino 100 GSM Percalle 150x200', code: 'LK0034', price: 22.90, pack: 2, category: 'bianco_only', image: 'img/LK0034.jpg' },
+            { line: 'ACCESSORI_LETTO', group: 'INTERNO PIUMINO 220 GSM', name: 'Interno Piumino 220 GSM Percalle 250x200', code: 'LK0035', price: 37.90, pack: 2, category: 'bianco_only', image: 'img/LK0035.jpg' },
+            { line: 'ACCESSORI_LETTO', group: 'INTERNO PIUMINO 220 GSM', name: 'Interno Piumino 220 GSM Percalle 200x200', code: 'LK0036', price: 33.90, pack: 2, category: 'bianco_only', image: 'img/LK0036.jpg' },
+            { line: 'ACCESSORI_LETTO', group: 'INTERNO PIUMINO 220 GSM', name: 'Interno Piumino 220 GSM Percalle 150x200', code: 'LK0037', price: 25.90, pack: 2, category: 'bianco_only', image: 'img/LK0037.jpg' },
+            { line: 'ACCESSORI_LETTO', group: 'INTERNO PIUMINO 320 GSM', name: 'Interno Piumino 320 GSM Percalle 250x200', code: 'LK0038', price: 39.90, pack: 2, category: 'bianco_only', image: 'img/LK0038.jpg' },
+            { line: 'ACCESSORI_LETTO', group: 'INTERNO PIUMINO 320 GSM', name: 'Interno Piumino 320 GSM Percalle 200x200', code: 'LK0039', price: 34.90, pack: 2, category: 'bianco_only', image: 'img/LK0039.jpg' },
+            { line: 'ACCESSORI_LETTO', group: 'INTERNO PIUMINO 320 GSM', name: 'Interno Piumino 320 GSM Percalle 150x200', code: 'LK0040', price: 29.90, pack: 2, category: 'bianco_only', image: 'img/LK0040.jpg' },
+            { line: 'ACCESSORI_LETTO', group: 'INTERNO PIUMINO 4 STAGIONI', name: 'Interno Piumino 4 Stagioni Percalle 250x200', code: 'LK0041', price: 69.90, pack: 2, category: 'bianco_only', image: 'img/LK0041.jpg' },
+            { line: 'ACCESSORI_LETTO', group: 'INTERNO PIUMINO 4 STAGIONI', name: 'Interno Piumino 4 Stagioni Percalle 200x200', code: 'LK0042', price: 59.90, pack: 2, category: 'bianco_only', image: 'img/LK0042.jpg' },
+            { line: 'ACCESSORI_LETTO', group: 'INTERNO PIUMINO 4 STAGIONI', name: 'Interno Piumino 4 Stagioni Percalle 150x200', code: 'LK0043', price: 46.90, pack: 2, category: 'bianco_only', image: 'img/LK0043.jpg' }
         ];
 
         const colorMap = {
@@ -428,18 +300,13 @@
             'avorio_only': ["0101 AVORIO"]
         };
 
-        let items = [];
-        let currentLineFilter = 'ALL';
-        let currentProductIndex = null;
+        let items = [], currentLineFilter = 'ALL', currentProductIndex = null;
 
         document.addEventListener('DOMContentLoaded', function() {
             updateDateTime();
             setInterval(updateDateTime, 1000);
             renderProductGrid(productsData);
-
-            document.getElementById('clientName').addEventListener('input', renderTable);
-            document.getElementById('clientCity').addEventListener('input', renderTable);
-            document.getElementById('clientVat').addEventListener('input', renderTable);
+            ['clientName', 'clientCity', 'clientVat'].forEach(id => document.getElementById(id).addEventListener('input', renderTable));
         });
 
         function updateDateTime() {
@@ -452,278 +319,119 @@
 
         function setLineFilter(line, btnElement) {
             currentLineFilter = line;
-            
             document.querySelectorAll('.line-btn').forEach(btn => {
                 btn.classList.remove('bg-emerald-600', 'text-white', 'shadow-sm');
                 btn.classList.add('bg-white', 'border', 'border-slate-300', 'text-slate-700', 'hover:bg-slate-50');
             });
-            
             btnElement.classList.remove('bg-white', 'border', 'border-slate-300', 'text-slate-700', 'hover:bg-slate-50');
             btnElement.classList.add('bg-emerald-600', 'text-white', 'shadow-sm');
-
             filterProducts();
         }
 
         function filterProducts() {
             const query = document.getElementById('searchInput').value.toLowerCase().trim();
-            
-            let filtered = productsData.filter(p => {
-                const matchLine = (currentLineFilter === 'ALL' || p.line === currentLineFilter);
-                const matchQuery = p.name.toLowerCase().includes(query) || p.code.toLowerCase().includes(query) || p.group.toLowerCase().includes(query);
-                return matchLine && matchQuery;
-            });
-
-            renderProductGrid(filtered);
+            renderProductGrid(productsData.filter(p => (currentLineFilter === 'ALL' || p.line === currentLineFilter) && (p.name.toLowerCase().includes(query) || p.code.toLowerCase().includes(query) || p.group.toLowerCase().includes(query))));
         }
 
         function renderProductGrid(list) {
             const grid = document.getElementById('productGrid');
             document.getElementById('productCountLabel').innerText = `Trovati ${list.length} articoli`;
-
-            if (list.length === 0) {
+            if (!list.length) {
                 grid.innerHTML = `<div class="col-span-full py-12 text-center text-slate-400 bg-white rounded-xl border border-slate-200">Nessun articolo corrisponde ai criteri di ricerca.</div>`;
                 return;
             }
-
-            let html = '';
-            list.forEach(p => {
+            grid.innerHTML = list.map(p => {
                 const realIndex = productsData.findIndex(item => item.code === p.code && item.name === p.name);
                 const fallbackImg = 'https://via.placeholder.com/300x200?text=' + encodeURIComponent(p.name);
                 const img = p.image || fallbackImg;
-                
-                html += `
-                    <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition border border-slate-200 overflow-hidden flex flex-col justify-between group">
-                        <div>
-                            <div class="relative overflow-hidden aspect-video bg-slate-100">
-                                <img src="${img}" onerror="this.onerror=null;this.src='${fallbackImg}';" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                                <span class="absolute top-2 left-2 bg-slate-900/80 text-white text-[10px] font-bold px-2 py-0.5 rounded backdrop-blur-sm">${p.line}</span>
-                            </div>
-                            <div class="p-3.5">
-                                <p class="text-[11px] font-bold text-emerald-600 uppercase tracking-wide">Cod. ${p.code}</p>
-                                <h3 class="text-xs font-bold text-slate-800 leading-snug mt-1 line-clamp-2">${p.name}</h3>
-                                <p class="text-[11px] text-slate-500 mt-1">Imballo min: <strong>${p.pack} PZ</strong></p>
-                            </div>
-                        </div>
-                        <div class="p-3.5 pt-0 flex items-center justify-between mt-2 border-t pt-2.5 bg-slate-50/50">
-                            <div>
-                                <span class="text-[10px] text-slate-400 block uppercase">Listino</span>
-                                <span class="text-sm font-extrabold text-slate-900">€ ${p.price.toFixed(2).replace('.', ',')}</span>
-                            </div>
-                            <button onclick="openModal(${realIndex})" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-lg transition flex items-center shadow-sm">
-                                <i class="fa-solid fa-plus mr-1"></i> Ordina
-                            </button>
-                        </div>
-                    </div>
-                `;
-            });
-
-            grid.innerHTML = html;
+                return `<div class="bg-white rounded-xl shadow-sm hover:shadow-md transition border border-slate-200 overflow-hidden flex flex-col justify-between group"><div><div class="relative overflow-hidden aspect-video bg-slate-100"><img src="${img}" onerror="this.onerror=null;this.src='${fallbackImg}';" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300"><span class="absolute top-2 left-2 bg-slate-900/80 text-white text-[10px] font-bold px-2 py-0.5 rounded backdrop-blur-sm">${p.line}</span></div><div class="p-3.5"><p class="text-[11px] font-bold text-emerald-600 uppercase tracking-wide">Cod. ${p.code}</p><h3 class="text-xs font-bold text-slate-800 leading-snug mt-1 line-clamp-2">${p.name}</h3><p class="text-[11px] text-slate-500 mt-1">Imballo min: <strong>${p.pack} PZ</strong></p></div></div><div class="p-3.5 pt-0 flex items-center justify-between mt-2 border-t pt-2.5 bg-slate-50/50"><div><span class="text-[10px] text-slate-400 block uppercase">Listino</span><span class="text-sm font-extrabold text-slate-900">€ ${p.price.toFixed(2).replace('.', ',')}</span></div><button onclick="openModal(${realIndex})" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-lg transition flex items-center shadow-sm"><i class="fa-solid fa-plus mr-1"></i> Ordina</button></div></div>`;
+            }).join('');
         }
 
         function openModal(index) {
             currentProductIndex = index;
             const p = productsData[index];
-
             document.getElementById('modalLineBadge').innerText = p.line;
             document.getElementById('modalProductName').innerText = p.name;
             document.getElementById('modalProductCode').innerText = `Codice: ${p.code}`;
             document.getElementById('modalProductPrice').innerText = `€ ${p.price.toFixed(2).replace('.', ',')}`;
-            
             const imgEl = document.getElementById('modalProductImage');
             const fallbackImg = 'https://via.placeholder.com/150?text=' + encodeURIComponent(p.name);
             imgEl.src = p.image || fallbackImg;
             imgEl.onerror = function() { this.src = fallbackImg; };
-
             document.getElementById('modalDiscountInput').value = '';
-
             const pack = p.pack || 1;
             document.getElementById('modalPackRule').innerText = pack > 1 ? `Minimo e multipli di ${pack} pz` : 'Pezzi singoli';
-
             const colors = colorMap[p.category] || colorMap['standard'];
-            let html = '';
-            colors.forEach((col, idx) => {
-                html += `
-                    <tr class="border-b hover:bg-slate-50">
-                        <td class="py-2 px-3 font-medium text-slate-700">${col}</td>
-                        <td class="py-2 px-3 text-center">
-                            <input type="number" data-color="${col}" min="0" step="${pack}" placeholder="" class="modal-qty-input w-24 text-center text-xs font-bold border border-slate-300 rounded p-1.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none" onkeydown="handleModalKeydown(event, ${idx})">
-                        </td>
-                    </tr>
-                `;
-            });
-
-            document.getElementById('modalVariantsTableBody').innerHTML = html;
+            document.getElementById('modalVariantsTableBody').innerHTML = colors.map((col, idx) => `<tr class="border-b hover:bg-slate-50"><td class="py-2 px-3 font-medium text-slate-700">${col}</td><td class="py-2 px-3 text-center"><input type="number" data-color="${col}" min="0" step="${pack}" placeholder="" class="modal-qty-input w-24 text-center text-xs font-bold border border-slate-300 rounded p-1.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none" onkeydown="handleModalKeydown(event, ${idx})"></td></tr>`).join('');
             document.getElementById('productModal').classList.remove('hidden');
         }
 
-        function closeModal() {
-            document.getElementById('productModal').classList.add('hidden');
-            currentProductIndex = null;
-        }
+        function closeModal() { document.getElementById('productModal').classList.add('hidden'); currentProductIndex = null; }
 
         function handleModalKeydown(event, currentIndex) {
             if (event.key === 'Enter') {
                 event.preventDefault();
                 const inputs = document.querySelectorAll('.modal-qty-input');
-                const nextInput = inputs[currentIndex + 1];
-                if (nextInput) {
-                    nextInput.focus();
-                    nextInput.select();
-                } else {
-                    addModalItemsToOrder();
-                }
+                if (inputs[currentIndex + 1]) { inputs[currentIndex + 1].focus(); inputs[currentIndex + 1].select(); }
+                else addModalItemsToOrder();
             }
         }
 
         function addModalItemsToOrder() {
             if (currentProductIndex === null) return;
-            const p = productsData[currentProductIndex];
-
-            const pack = p.pack || 1;
-            const discountInputVal = parseFloat(document.getElementById('modalDiscountInput').value) || 0;
-            const qtyInputs = document.querySelectorAll('.modal-qty-input');
+            const p = productsData[currentProductIndex], pack = p.pack || 1, discountInputVal = parseFloat(document.getElementById('modalDiscountInput').value) || 0;
             let addedCount = 0;
-
-            qtyInputs.forEach(input => {
-                if (input.value === "" || input.value === null) return;
+            document.querySelectorAll('.modal-qty-input').forEach(input => {
+                if (!input.value) return;
                 let qty = parseInt(input.value) || 0;
                 const color = input.getAttribute('data-color');
-
                 if (qty > 0) {
-                    if (qty < pack) {
-                        alert(`La quantità per "${color}" è inferiore al minimo stabilito (${pack} pz). Regolata al minimo.`);
-                        qty = pack;
-                    } else if (qty % pack !== 0) {
-                        qty = Math.ceil(qty / pack) * pack;
-                        alert(`La quantità per "${color}" è stata adeguata al multiplo di imballo (${pack} pz): ${qty} pz.`);
-                    }
-
-                    const existingItemIndex = items.findIndex(item => item.code === p.code && item.color === color);
-
-                    if (existingItemIndex !== -1) {
-                        items[existingItemIndex].qty += qty;
-                        if (discountInputVal > 0) {
-                            items[existingItemIndex].discountPercent = discountInputVal;
-                        }
-                    } else {
-                        items.push({
-                            code: p.code,
-                            article: p.name,
-                            color: color,
-                            qty: qty,
-                            price: p.price,
-                            discountPercent: discountInputVal
-                        });
-                    }
-
+                    if (qty < pack) { alert(`La quantità per "${color}" è inferiore al minimo stabilito (${pack} pz). Regolata al minimo.`); qty = pack; }
+                    else if (qty % pack !== 0) { qty = Math.ceil(qty / pack) * pack; alert(`La quantità per "${color}" è stata adeguata al multiplo di imballo (${pack} pz): ${qty} pz.`); }
+                    const existingIdx = items.findIndex(item => item.code === p.code && item.color === color);
+                    if (existingIdx !== -1) { items[existingIdx].qty += qty; if (discountInputVal > 0) items[existingIdx].discountPercent = discountInputVal; }
+                    else items.push({ code: p.code, article: p.name, color, qty, price: p.price, discountPercent: discountInputVal });
                     addedCount++;
                 }
             });
-
-            if (addedCount === 0) {
-                alert("Inserisci almeno una quantità su una variante.");
-                return;
-            }
-
-            renderTable();
-            closeModal();
+            if (!addedCount) { alert("Inserisci almeno una quantità su una variante."); return; }
+            renderTable(); closeModal();
         }
 
-        function removeItem(index) {
-            items.splice(index, 1);
-            renderTable();
-        }
+        function removeItem(index) { items.splice(index, 1); renderTable(); }
 
         function renderTable() {
             const tbody = document.getElementById('orderTableBody');
-            
             document.getElementById('pdfClientName').innerText = document.getElementById('clientName').value || '-';
             document.getElementById('pdfClientCity').innerText = document.getElementById('clientCity').value || '-';
             document.getElementById('pdfClientVat').innerText = document.getElementById('clientVat').value || '-';
-
-            if (items.length === 0) {
+            if (!items.length) {
                 tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">Nessun articolo aggiunto all'ordine. Seleziona un prodotto dalla vetrina sopra.</td></tr>`;
-                document.getElementById('totalPieces').innerText = "0";
-                document.getElementById('grandTotal').innerText = "€ 0,00";
-                document.getElementById('cartCountBadge').innerText = "0";
+                document.getElementById('totalPieces').innerText = "0"; document.getElementById('grandTotal').innerText = "€ 0,00"; document.getElementById('cartCountBadge').innerText = "0";
                 return;
             }
-
-            let html = '';
-            let totalQty = 0;
-            let grandTotal = 0;
-
-            items.forEach((item, index) => {
+            let totalQty = 0, grandTotal = 0;
+            tbody.innerHTML = items.map((item, index) => {
                 totalQty += item.qty;
-                const discount = item.discountPercent || 0;
-                const effectivePrice = discount > 0 ? item.price * (1 - discount / 100) : item.price;
-                const itemTotal = effectivePrice * item.qty;
+                const discount = item.discountPercent || 0, effectivePrice = discount > 0 ? item.price * (1 - discount / 100) : item.price, itemTotal = effectivePrice * item.qty;
                 grandTotal += itemTotal;
-
-                let priceDisplay = `€ ${item.price.toFixed(2).replace('.', ',')}`;
-                if (discount > 0) {
-                    priceDisplay = `<span class="line-through text-slate-400 text-[10px] block">€ ${item.price.toFixed(2).replace('.', ',')}</span><span class="text-emerald-700 font-bold">€ ${effectivePrice.toFixed(2).replace('.', ',')}</span>`;
-                }
-
-                html += `
-                    <tr class="border-b hover:bg-slate-50">
-                        <td class="py-2.5 px-2 font-semibold text-slate-900">${item.code}</td>
-                        <td class="py-2.5 px-2 font-medium text-slate-800">${item.article}</td>
-                        <td class="py-2.5 px-2 font-medium">${item.color}</td>
-                        <td class="py-2.5 px-2 text-center font-bold text-slate-900">${item.qty}</td>
-                        <td class="py-2.5 px-2 text-right">${priceDisplay}</td>
-                        <td class="py-2.5 px-2 text-center font-bold text-emerald-800">${discount > 0 ? discount + '%' : '-'}</td>
-                        <td class="py-2.5 px-2 text-right font-semibold text-slate-900">€ ${itemTotal.toFixed(2).replace('.', ',')}</td>
-                        <td class="py-2.5 px-2 text-center no-print">
-                            <button onclick="removeItem(${index})" class="text-rose-500 hover:text-rose-700">
-                                <i class="fa-solid fa-trash-can"></i>
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            });
-
-            tbody.innerHTML = html;
+                const priceDisplay = discount > 0 ? `<span class="line-through text-slate-400 text-[10px] block">€ ${item.price.toFixed(2).replace('.', ',')}</span><span class="text-emerald-700 font-bold">€ ${effectivePrice.toFixed(2).replace('.', ',')}</span>` : `€ ${item.price.toFixed(2).replace('.', ',')}`;
+                return `<tr class="border-b hover:bg-slate-50"><td class="py-2.5 px-2 font-semibold text-slate-900">${item.code}</td><td class="py-2.5 px-2 font-medium text-slate-800">${item.article}</td><td class="py-2.5 px-2 font-medium">${item.color}</td><td class="py-2.5 px-2 text-center font-bold text-slate-900">${item.qty}</td><td class="py-2.5 px-2 text-right">${priceDisplay}</td><td class="py-2.5 px-2 text-center font-bold text-emerald-800">${discount > 0 ? discount + '%' : '-'}</td><td class="py-2.5 px-2 text-right font-semibold text-slate-900">€ ${itemTotal.toFixed(2).replace('.', ',')}</td><td class="py-2.5 px-2 text-center no-print"><button onclick="removeItem(${index})" class="text-rose-500 hover:text-rose-700"><i class="fa-solid fa-trash-can"></i></button></td></tr>`;
+            }).join('');
             document.getElementById('totalPieces').innerText = totalQty;
             document.getElementById('grandTotal').innerText = `€ ${grandTotal.toFixed(2).replace('.', ',')}`;
             document.getElementById('cartCountBadge').innerText = totalQty;
         }
 
-        function scrollToCart() {
-            document.getElementById('cartSection').scrollIntoView({ behavior: 'smooth' });
-        }
+        function scrollToCart() { document.getElementById('cartSection').scrollIntoView({ behavior: 'smooth' }); }
+        function resetOrder() { if (confirm("Sei sicuro di voler azzerare il carrello dell'ordine?")) { items = []; renderTable(); } }
 
-        function resetOrder() {
-            if (confirm("Sei sicuro di voler azzerare il carrello dell'ordine?")) {
-                items = [];
-                renderTable();
-            }
-        }
-
-        // Funzione di stampa/salvataggio PDF nativa e infallibile per Windows e Mobile
         async function exportAndSharePDF() {
-            if (items.length === 0) {
-                alert("Aggiungi almeno un articolo prima di stampare o generare il PDF.");
-                return;
-            }
-
-            const client = document.getElementById('clientName').value || 'Cliente';
-            
-            // Aggiorna i dati anagrafici prima della stampa
+            if (!items.length) { alert("Aggiungi almeno un articolo prima di stampare o generare il PDF."); return; }
             document.getElementById('pdfClientName').innerText = document.getElementById('clientName').value || '-';
             document.getElementById('pdfClientCity').innerText = document.getElementById('clientCity').value || '-';
             document.getElementById('pdfClientVat').innerText = document.getElementById('clientVat').value || '-';
-
-            const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-            // Su smartphone prova la condivisione nativa se disponibile, altrimenti stampa/PDF nativo
-            if (isMobile && navigator.share && navigator.canShare) {
-                window.print();
-                return;
-            }
-
-            // Su PC Windows apre la schermata di stampa nativa del browser: 
-            // basta selezionare "Salva come PDF" o "Microsoft Print to PDF" dal menu per ottenere il file perfetto.
             window.print();
         }
     </script>
