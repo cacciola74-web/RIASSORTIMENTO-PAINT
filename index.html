@@ -446,25 +446,43 @@
             return `ORDINE RIVIERA BASIC - Riassortimento\nRappresentante: Cacciola Daniele\n\nCliente: ${client}\nCittà: ${city}\nCod. Univoco/P.IVA: ${vat}\n\nArticoli:\n${lines.join('\n')}\n\nTotale Pezzi: ${totalQty}\nTotale Netto: € ${grandTotal.toFixed(2).replace('.', ',')}`;
         }
         async function makeOrderPDF() {
-            document.getElementById('pdfClientName').innerText = document.getElementById('clientName').value || '-';
-            document.getElementById('pdfClientCity').innerText = document.getElementById('clientCity').value || '-';
-            document.getElementById('pdfClientVat').innerText = document.getElementById('clientVat').value || '-';
-            // Render a fixed-width A4 copy, so the table is not cut off on phones.
-            const source = document.getElementById('pdfContent');
-            const clone = source.cloneNode(true);
-            clone.querySelectorAll('.no-print').forEach(e => e.remove());
-            clone.querySelectorAll('.overflow-x-auto').forEach(e => { e.style.overflow = 'visible'; });
-            const wrapper = document.createElement('div');
-            wrapper.style.cssText = 'position:fixed;left:-10000px;top:0;width:760px;background:#ffffff;padding:24px;box-sizing:border-box;';
-            clone.style.width = '712px';
-            wrapper.appendChild(clone);
-            document.body.appendChild(wrapper);
-            try {
-                const opt = { margin: 10, filename: 'Ordine_Riviera_Basic.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2, windowWidth: 900, useCORS: true }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } };
-                return await html2pdf().set(opt).from(clone).outputPdf('blob');
-            } finally {
-                wrapper.remove();
-            }
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+            const client = document.getElementById('clientName').value || '-';
+            const city = document.getElementById('clientCity').value || '-';
+            const vat = document.getElementById('clientVat').value || '-';
+            let y = 15;
+            doc.setFontSize(16); doc.setFont(undefined, 'bold');
+            doc.text('RIVIERA BASIC', 105, y, { align: 'center' }); y += 7;
+            doc.setFontSize(10); doc.setFont(undefined, 'normal');
+            doc.text('Rappresentante Cacciola Daniele - Copia Commissione / Riassortimento', 105, y, { align: 'center' }); y += 10;
+            doc.text('Cliente: ' + client, 15, y); y += 6;
+            doc.text('Citta: ' + city + '    Cod. Univoco/P.IVA: ' + vat, 15, y); y += 6;
+            doc.text('Data: ' + new Date().toLocaleString('it-IT'), 15, y); y += 10;
+            doc.setFont(undefined, 'bold');
+            doc.text('Codice', 15, y); doc.text('Articolo / Colore', 38, y); doc.text('Pz', 140, y); doc.text('Prezzo', 152, y); doc.text('Totale', 175, y);
+            y += 3; doc.line(15, y, 195, y); y += 6;
+            doc.setFont(undefined, 'normal');
+            let totalQty = 0, grandTotal = 0;
+            items.forEach(item => {
+                const discount = item.discountPercent || 0;
+                const eff = discount > 0 ? item.price * (1 - discount / 100) : item.price;
+                const tot = eff * item.qty;
+                totalQty += item.qty; grandTotal += tot;
+                const desc = doc.splitTextToSize(item.article + ' | ' + item.color + (discount > 0 ? ' (sconto ' + discount + '%)' : ''), 95);
+                doc.text(item.code, 15, y);
+                doc.text(desc, 38, y);
+                doc.text(String(item.qty), 140, y);
+                doc.text(eff.toFixed(2).replace('.', ','), 152, y);
+                doc.text(tot.toFixed(2).replace('.', ','), 175, y);
+                y += Math.max(6, desc.length * 5);
+                if (y > 270) { doc.addPage(); y = 15; }
+            });
+            y += 4; doc.line(15, y, 195, y); y += 8;
+            doc.setFont(undefined, 'bold'); doc.setFontSize(12);
+            doc.text('Totale Pezzi: ' + totalQty, 15, y); y += 7;
+            doc.text('Totale Netto: EUR ' + grandTotal.toFixed(2).replace('.', ','), 15, y);
+            return doc.output('blob');
         }
         async function shareOrderPDF(channel) {
             if (!items.length) { alert("Aggiungi almeno un articolo prima di inviare l'ordine."); return; }
